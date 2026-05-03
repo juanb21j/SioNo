@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti...</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Soft, dreamy radial gradient */
+            background: radial-gradient(circle at center, #fff5f8 0%, #ffe4ec 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating background elements */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            animation: floatUp ease-in infinite;
+            color: rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-20vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.1), 
+                        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+            max-width: 90%;
+            width: 480px;
+            z-index: 10;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d81b60;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .ring {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 1.2rem;
+            animation: floatRing 3s ease-in-out infinite;
+        }
+
+        @keyframes floatRing {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        .buttons-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn-si-wrapper {
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 2;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            padding: 0.8rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        #btn-si {
+            background: linear-gradient(135deg, #ff4081 0%, #d81b60 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+            position: relative;
+        }
+
+        #btn-si:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(216, 27, 96, 0.45);
+        }
+
+        #btn-si::after {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff4081, #d81b60, #ff80ab);
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #btn-si:hover::after {
+            opacity: 0.6;
+        }
+
+        #btn-no {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #d81b60;
+            border: 2px solid #ffb6c1;
+            box-shadow: 0 4px 10px rgba(255, 182, 193, 0.2);
+            position: relative;
+            z-index: 20;
+        }
+
+        /* Success View */
+        .success-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+        }
+
+        .success-message h2 {
+            font-family: 'Playfair Display', serif;
+            color: #d81b60;
+            font-size: 2.2rem;
+            font-style: italic;
+            margin-top: 1.5rem;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .success-hearts {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: heartbeat 1.5s infinite;
+            filter: drop-shadow(0 10px 15px rgba(255, 64, 129, 0.3));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .ring { font-size: 3rem; }
+            button { padding: 0.7rem 2rem; font-size: 1.1rem; }
+            .success-message h2 { font-size: 1.8rem; }
+            .container { padding: 2.5rem 1.5rem; width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic background elements -->
+    <div id="particles-container"></div>
+
+    <div class="container" id="main-container">
+        <!-- Question View -->
+        <div id="question-view">
+            <h1>
+                <span class="ring">💍</span>
+                ¿Quieres ser mi esposa<br>
+                para siempre?
+            </h1>
+            <div class="buttons-wrapper">
+                <div class="btn-si-wrapper" id="btn-si-wrapper">
+                    <button id="btn-si">Sí</button>
+                </div>
+                <button id="btn-no">No</button>
+            </div>
+        </div>
+
+        <!-- Success View -->
+        <div id="success-view" class="success-message">
+            <div class="success-hearts">💖</div>
+            <h2>Prometo elegirte todos los días.</h2>
+        </div>
+    </div>
+
+    <script>
+        // 1. Generate floating hearts in the background
+        const particlesContainer = document.getElementById('particles-container');
+        const heartSymbols = ['❤', '💖', '💕', '🌸', '✨'];
+
+        for (let i = 0; i < 25; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            
+            const size = Math.random() * 20 + 10;
+            const left = Math.random() * 100;
+            const duration = Math.random() * 8 + 6;
+            const delay = Math.random() * 10;
+
+            particle.style.fontSize = `${size}px`;
+            particle.style.left = `${left}vw`;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `${delay}s`;
+
+            particlesContainer.appendChild(particle);
+        }
+
+        // 2. Interactive Logic
+        const btnNo = document.getElementById('btn-no');
+        const btnSi = document.getElementById('btn-si');
+        const btnSiWrapper = document.getElementById('btn-si-wrapper');
+        const questionView = document.getElementById('question-view');
+        const successView = document.getElementById('success-view');
+
+        const noTexts = [
+            "¿Estás segura? 🥺", 
+            "Piénsalo un poquito...", 
+            "Pero si somos el uno para el otro 💕", 
+            "Anda, di que sí...", 
+            "Mi corazón dice que sí ✨", 
+            "Prometo hacerte muy feliz", 
+            "Ups, botón equivocado 🤭",
+            "Mejor dale al otro botón ❤️"
+        ];
+        let noClicks = 0;
+
+        function dodgeButton() {
+            // Change button text playfully
+            if (noClicks < noTexts.length) {
+                btnNo.innerText = noTexts[noClicks];
+            } else {
+                btnNo.innerText = "¡Dí que Sí!";
+            }
+            noClicks++;
+
+            // Move the button to a random position within the viewport
+            const btnRect = btnNo.getBoundingClientRect();
+            const maxX = window.innerWidth - btnRect.width - 20;
+            const maxY = window.innerHeight - btnRect.height - 20;
+
+            const randomX = Math.max(20, Math.random() * maxX);
+            const randomY = Math.max(20, Math.random() * maxY);
+
+            // Change to absolute positioning relative to body if not already
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+            btnNo.style.zIndex = '100';
+
+            // Also grow the "Sí" button wrapper slightly every time to make it inviting
+            const currentScale = parseFloat(btnSiWrapper.getAttribute('data-scale')) || 1;
+            const newScale = currentScale + 0.15;
+            btnSiWrapper.style.transform = `scale(${newScale})`;
+            btnSiWrapper.setAttribute('data-scale', newScale);
+        }
+
+        // Handle interactions for dodging
+        btnNo.addEventListener('mouseover', dodgeButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevent accidental click registration before moving
+            dodgeButton();
+        });
+        btnNo.addEventListener('click', dodgeButton);
+
+        // 3. Success State
+        btnSi.addEventListener('click', () => {
+            // Fade out the question view
+            questionView.style.opacity = '0';
+            btnNo.style.display = 'none';
+
+            setTimeout(() => {
+                questionView.style.display = 'none';
+                
+                // Show success view with fade-in
+                successView.style.display = 'flex';
+                // Trigger a small reflow
+                void successView.offsetWidth;
+                successView.style.opacity = '1';
+                successView.style.transition = 'opacity 1s ease-in-out';
+                
+                // Explode hearts
+                createSuccessCelebration();
+            }, 400); // Wait for fade out
+        });
+
+        function createSuccessCelebration() {
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerText = ['💖', '💕', '💍', '✨'][Math.floor(Math.random() * 4)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.top = `${100 + Math.random() * 20}vh`;
+                    heart.style.fontSize = `${Math.random() * 30 + 15}px`;
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '999';
+                    heart.style.animation = `floatUp ${Math.random() * 3 + 2}s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 50); // Stagger the appearance
+            }
+        }
+    </script>
+</body>
+</html>
